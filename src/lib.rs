@@ -1,10 +1,6 @@
 use std::{
-    error::Error,
     path::PathBuf,
-    sync::{
-        Mutex,
-        mpsc::{Receiver, RecvError, Sender},
-    },
+    sync::{mpsc::Receiver, Mutex},
 };
 
 use abi_stable::std_types::{RBoxError, RResult, RString, RVec};
@@ -46,7 +42,7 @@ impl EventReceiver {
             .recv()
             .map(NotifyEvent)
             .map(|x| x.into_ffi_val().unwrap())
-            .map_err(|x| RBoxError::new(x));
+            .map_err(RBoxError::new);
 
         match res {
             Ok(ok) => RResult::ROk(ok),
