@@ -13,7 +13,7 @@
 
 (define (try-canonicalize-path x)
   (with-handler (lambda (err)
-                  (displayln "Failed canonicalizing path: " x err)
+                  (displayln "")
                   #f)
                 (canonicalize-path x)))
 
@@ -74,7 +74,7 @@
         ;; Give helix like, 5 seconds to make an edit before deciding to update
         ;; Enqueue a callback with a delay, without blocking the thread.
         (enqueue-thread-local-callback-with-delay
-         2000
+         300
          (lambda ()
            ;; Save where we are, jump in to each of these, call the function.
            (temporarily-switch-focus
